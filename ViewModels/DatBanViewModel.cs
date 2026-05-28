@@ -1,4 +1,4 @@
-using QuanLyCaPheApp.Models;
+﻿using QuanLyCaPheApp.Models;
 using QuanLyCaPheApp.Repositories;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
@@ -30,7 +30,7 @@ namespace QuanLyCaPheApp.ViewModels
 
         public DatBanViewModel()
         {
-            ThemCommand = new RelayCommand(_ => { EditItem = new LichSuDatBan { NgayDat = DateTime.Now, SoNguoi = 2, TrangThai = "DatTruoc" }; IsFormOpen = true; ThongBao = ""; });
+            ThemCommand = new RelayCommand(_ => { EditItem = new LichSuDatBan { NgayDat = DateTime.Now, SoNguoi = 2, TrangThai = "Đặt trước" }; IsFormOpen = true; ThongBao = ""; });
             LuuCommand  = new RelayCommand(_ => Luu(), _ => IsFormOpen);
             HuyCommand  = new RelayCommand(_ => { IsFormOpen = false; ThongBao = ""; });
             LoadCommand = new RelayCommand(_ => Load());
@@ -39,7 +39,7 @@ namespace QuanLyCaPheApp.ViewModels
 
         public void Load()
         {
-            DanhSachBan = new ObservableCollection<Ban>(_banRepo.GetAll().Where(b => b.TrangThai == "Trong" || b.TrangThai == "Da dat").ToList());
+            DanhSachBan = new ObservableCollection<Ban>(_banRepo.GetAll().Where(b => b.TrangThai == "Trống" || b.TrangThai == "Đã Đặt").ToList());
             DanhSach    = new ObservableCollection<LichSuDatBan>(_hdRepo.GetLichSuDatBan());
         }
 
@@ -55,7 +55,7 @@ namespace QuanLyCaPheApp.ViewModels
             EditItem.MaNguoiTao  = Helpers.SessionManager.CurrentUser?.MaNguoiDung ?? 1;
 
             _hdRepo.TaoDatBan(EditItem);
-            _banRepo.CapNhatTrangThai(EditItem.MaBan, "Da dat");
+            _banRepo.CapNhatTrangThai(EditItem.MaBan, "Đã đặt");
             ThongBao   = "Dat ban thanh cong!";
             IsFormOpen = false;
             Load();
